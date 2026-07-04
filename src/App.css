@@ -1,0 +1,293 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: Arial, Helvetica, sans-serif;
+  background: linear-gradient(135deg, #f4efff, #fff4fb);
+  color: #211b33;
+}
+
+.app {
+  min-height: 100vh;
+  padding: 35px 18px;
+  position: relative;
+  overflow: hidden;
+}
+
+.container {
+  width: 100%;
+  max-width: 760px;
+  margin: auto;
+  position: relative;
+  z-index: 2;
+}
+
+/* Header */
+header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 28px;
+}
+
+.logo {
+  color: #6c3bd1;
+  font-size: 30px;
+  font-weight: 800;
+}
+
+header p {
+  font-size: 14px;
+  color: #756d85;
+}
+
+/* Main cards */
+.questions-card,
+.result-card,
+.loading-box {
+  background: rgba(255, 255, 255, 0.95);
+  border-radius: 26px;
+  padding: 42px;
+  box-shadow: 0 20px 50px rgba(85, 51, 140, 0.16);
+  border: 1px solid rgba(255, 255, 255, 0.8);
+}
+
+/* Small heading */
+.small-title {
+  color: #7a4fe0;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 1.6px;
+  margin-bottom: 15px;
+}
+
+/* Main title */
+h1 {
+  font-size: 38px;
+  line-height: 1.2;
+  margin-bottom: 13px;
+  color: #211b33;
+}
+
+.subtitle {
+  color: #746d83;
+  font-size: 16px;
+  line-height: 1.65;
+  margin-bottom: 30px;
+}
+
+/* Form */
+form {
+  display: flex;
+  flex-direction: column;
+  gap: 11px;
+}
+
+label {
+  margin-top: 13px;
+  color: #332b46;
+  font-size: 15px;
+  font-weight: 700;
+}
+
+textarea,
+select {
+  width: 100%;
+  padding: 15px;
+  border-radius: 13px;
+  border: 1px solid #ddd3f2;
+  background: #fcfbff;
+  color: #332b46;
+  outline: none;
+  font-size: 15px;
+  transition: 0.2s ease;
+}
+
+textarea {
+  min-height: 135px;
+  resize: vertical;
+}
+
+textarea::placeholder {
+  color: #aaa2b8;
+}
+
+textarea:focus,
+select:focus {
+  border-color: #7a4fe0;
+  box-shadow: 0 0 0 4px rgba(122, 79, 224, 0.12);
+}
+
+/* Button */
+button {
+  width: 100%;
+  margin-top: 23px;
+  padding: 16px;
+  border: none;
+  border-radius: 13px;
+  background: linear-gradient(135deg, #6c3bd1, #8d61e9);
+  color: white;
+  font-size: 16px;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: 0 10px 20px rgba(108, 59, 209, 0.25);
+  transition: 0.2s ease;
+}
+
+button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 14px 25px rgba(108, 59, 209, 0.35);
+}
+
+button:disabled {
+  opacity: 0.7;
+  cursor: not-allowed;
+  transform: none;
+}
+
+/* Result page */
+.year {
+  display: inline-block;
+  padding: 7px 15px;
+  border-radius: 30px;
+  background: #eee7ff;
+  color: #6c3bd1;
+  font-size: 14px;
+  font-weight: 800;
+  margin-bottom: 24px;
+}
+
+.movie-description,
+.ai-explanation {
+  padding: 21px;
+  border-radius: 17px;
+  margin-top: 17px;
+}
+
+.movie-description {
+  background: #faf8fe;
+  border: 1px solid #eee9f7;
+}
+
+.ai-explanation {
+  background: linear-gradient(135deg, #f0eaff, #f9ecf5);
+  border: 1px solid #eadcf9;
+}
+
+.movie-description h3,
+.ai-explanation h3 {
+  color: #35294a;
+  margin-bottom: 10px;
+  font-size: 17px;
+}
+
+.movie-description p,
+.ai-explanation p {
+  color: #635b72;
+  line-height: 1.75;
+  font-size: 15px;
+}
+
+/* Loading */
+.loading-box {
+  min-height: 360px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  text-align: center;
+}
+
+.loading-box h2 {
+  margin: 20px 0 10px;
+  color: #2e2541;
+}
+
+.loading-box p {
+  color: #756d85;
+}
+
+.spinner {
+  width: 52px;
+  height: 52px;
+  margin: auto;
+  border-radius: 50%;
+  border: 5px solid #e9dfff;
+  border-top-color: #7042d4;
+  animation: spin 0.9s linear infinite;
+}
+
+/* Error */
+.error-message {
+  margin-top: 18px;
+  text-align: center;
+  color: #b42318;
+  font-weight: 700;
+}
+
+/* Decorative circles */
+.background-shape {
+  position: absolute;
+  border-radius: 50%;
+  z-index: 1;
+}
+
+.shape-one {
+  width: 310px;
+  height: 310px;
+  background: #d9c5ff;
+  top: -120px;
+  left: -120px;
+  opacity: 0.45;
+}
+
+.shape-two {
+  width: 360px;
+  height: 360px;
+  background: #f6cce8;
+  right: -150px;
+  bottom: -170px;
+  opacity: 0.45;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* Mobile */
+@media (max-width: 600px) {
+  .app {
+    padding: 22px 14px;
+  }
+
+  header {
+    margin-bottom: 20px;
+  }
+
+  header p {
+    display: none;
+  }
+
+  .logo {
+    font-size: 25px;
+  }
+
+  .questions-card,
+  .result-card,
+  .loading-box {
+    padding: 27px 21px;
+    border-radius: 22px;
+  }
+
+  h1 {
+    font-size: 29px;
+  }
+
+  .subtitle {
+    font-size: 14px;
+  }
+}
